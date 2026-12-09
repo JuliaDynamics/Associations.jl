@@ -13,6 +13,10 @@ using LinearAlgebra: det
 
 - [`MIShannon`](@ref)
 
+`MIShannon` is the only compatible definition. The `definition` argument exists so that
+the logarithm base can be chosen, e.g. `GaussianMI(MIShannon(base = ℯ))` returns the
+estimate in nats instead of bits (the default, `base = 2`).
+
 ## Usage
 
 - Use with [`association`](@ref) to compute Shannon mutual information from input data.
@@ -20,27 +24,35 @@ using LinearAlgebra: det
 
 ## Description
 
-Given ``d_x``-dimensional and ``d_y``-dimensional input data `X` and `Y`, `GaussianMI`
-models the joint data `XY` as Gaussian. It computes ``\\Sigma``, the correlation matrix of
-`XY`, with blocks
+The mutual information estimate `GaussianMI` assumes the input variables are distributed
+according to normal distributions.
+
+Given ``d_x``-dimensional and ``d_y``-dimensional input data `X` and `Y`,
+`GaussianMI` first constructs the ``d_x + d_y``-dimensional joint
+[`StateSpaceSet`](@extref StateSpaceSets.StateSpaceSet) `XY`.
+If `normalize == true`, then we follow the approach in Vejmelka & Palus
+(2008)[Vejmelka2008](@cite) and transform each column in `XY` to have zero mean and unit
+standard deviation. If `normalize == false`, then the algorithm proceeds without
+normalization.
+
+Next, ``\\Sigma``, the correlation matrix for the (normalized) joint data `XY`, is
+computed. It has the block structure
 
 ```math
 \\Sigma = \\begin{bmatrix}
 \\Sigma_{X} & \\Sigma^{'}\\\\
 \\Sigma^{'T} & \\Sigma_{Y}
-\\end{bmatrix},
+\\end{bmatrix}.
 ```
 
-and estimates the mutual information as
+The mutual information is then estimated as
 
 ```math
 \\hat{I}^S_{Gaussian}(X; Y) = \\dfrac{1}{2}
 \\log \\dfrac{ \\det(\\Sigma_X) \\det(\\Sigma_Y) }{\\det(\\Sigma)}.
 ```
 
-If `normalize == true`, then each column of `XY` is first transformed to have zero mean
-and unit standard deviation, following Vejmelka & Palus (2008)[Vejmelka2008](@cite).
-Since ``\\Sigma`` is a correlation matrix, this does not change the estimate.
+Since ``\\Sigma`` is a correlation matrix, normalizing `XY` does not change the estimate.
 
 ## Example 
 

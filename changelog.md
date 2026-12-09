@@ -2,7 +2,7 @@
 
 From version v4.0 onwards, this package has been renamed to to Associations.jl.
 
-# 4.7.2
+# 4.8
 
 - Fixed `codified_marginals` with `ValueBinning(::RectangularBinning)` for multi-column
   (`StateSpaceSet`) inputs. Each input was given one column of the joint binning, so a
