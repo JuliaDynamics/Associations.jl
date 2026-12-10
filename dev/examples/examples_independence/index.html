@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Independence testing · Associations.jl</title><meta name="title" content="Independence testing · Associations.jl"/><meta property="og:title" content="Independence testing · Associations.jl"/><meta property="twitter:title" content="Independence testing · Associations.jl"/><meta name="description" content="Documentation for Associations.jl."/><meta property="og:description" content="Documentation for Associations.jl."/><meta property="twitter:description" content="Documentation for Associations.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.050/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="https://fonts.googleapis.com/css?family=Montserrat|Source+Code+Pro&amp;display=swap" rel="stylesheet" type="text/css"/></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Associations.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Associations.jl</a></li><li><span class="tocitem">Core API reference</span><ul><li><a class="tocitem" href="../../associations/">Association measures</a></li><li><a class="tocitem" href="../../independence/">Independence</a></li><li><a class="tocitem" href="../../causal_graphs/">Network/graph inference</a></li></ul></li><li><span class="tocitem">Extended API reference</span><ul><li><a class="tocitem" href="../../api/discretization_counts_probs_api/">Discretization API</a></li><li><a class="tocitem" href="../../api/counts_and_probabilities_api/">Multivariate counts and probabilities API</a></li><li><a class="tocitem" href="../../api/information_single_variable_api/">Single-variable information API</a></li><li><a class="tocitem" href="../../api/information_multivariate_api/">Multivariate information API</a></li><li><a class="tocitem" href="../../api/cross_map_api/">Cross-map API</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../examples_associations/">Associations</a></li><li class="is-active"><a class="tocitem" href>Independence testing</a><ul class="internal"><li><a class="tocitem" href="#example_CorrTest"><span><code>CorrTest</code></span></a></li><li><a class="tocitem" href="#examples_independence_JointDistanceDistributionTest"><span><code>JointDistanceDistributionTest</code></span></a></li><li><a class="tocitem" href="#examples_surrogatetest"><span><code>SurrogateAssociationTest</code></span></a></li><li><a class="tocitem" href="#example_LocalPermutationTest"><span><code>LocalPermutationTest</code></span></a></li><li><a class="tocitem" href="#example_SECMITEST"><span><code>SECMITest</code></span></a></li><li><a class="tocitem" href="#example_SECMITEST_JointProbabilities_CodifyVariables_ValueBinning"><span><code>JointProbabilities</code> estimation on numeric data</span></a></li><li><a class="tocitem" href="#example_SECMITEST_JointProbabilities_CodifyVariables_UniqueElements"><span><code>JointProbabilities</code> estimation on categorical data</span></a></li></ul></li><li><a class="tocitem" href="../examples_infer_graphs/">Causal graph inference</a></li></ul></li><li><a class="tocitem" href="../../references/">References</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Independence testing</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Independence testing</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaDynamics/Associations.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/JuliaDynamics/Associations.jl/blob/main/docs/src/examples/examples_independence.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="examples_independence"><a class="docs-heading-anchor" href="#examples_independence">Examples of independence testing</a><a id="examples_independence-1"></a><a class="docs-heading-anchor-permalink" href="#examples_independence" title="Permalink"></a></h1><h2 id="example_CorrTest"><a class="docs-heading-anchor" href="#example_CorrTest"><a href="../../independence/#Associations.CorrTest"><code>CorrTest</code></a></a><a id="example_CorrTest-1"></a><a class="docs-heading-anchor-permalink" href="#example_CorrTest" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Associations
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Independence testing · Associations.jl</title><meta name="title" content="Independence testing · Associations.jl"/><meta property="og:title" content="Independence testing · Associations.jl"/><meta property="twitter:title" content="Independence testing · Associations.jl"/><meta name="description" content="Documentation for Associations.jl."/><meta property="og:description" content="Documentation for Associations.jl."/><meta property="twitter:description" content="Documentation for Associations.jl."/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><link href="https://fonts.googleapis.com/css?family=Montserrat|Source+Code+Pro&amp;display=swap" rel="stylesheet" type="text/css"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Associations.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Associations.jl</a></li><li><span class="tocitem">Core API reference</span><ul><li><a class="tocitem" href="../../associations/">Association measures</a></li><li><a class="tocitem" href="../../independence/">Independence</a></li><li><a class="tocitem" href="../../causal_graphs/">Network/graph inference</a></li></ul></li><li><span class="tocitem">Extended API reference</span><ul><li><a class="tocitem" href="../../api/discretization_counts_probs_api/">Discretization API</a></li><li><a class="tocitem" href="../../api/counts_and_probabilities_api/">Multivariate counts and probabilities API</a></li><li><a class="tocitem" href="../../api/information_single_variable_api/">Single-variable information API</a></li><li><a class="tocitem" href="../../api/information_multivariate_api/">Multivariate information API</a></li><li><a class="tocitem" href="../../api/cross_map_api/">Cross-map API</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../examples_associations/">Associations</a></li><li class="is-active"><a class="tocitem" href>Independence testing</a><ul class="internal"><li><a class="tocitem" href="#example_CorrTest"><span><code>CorrTest</code></span></a></li><li><a class="tocitem" href="#examples_independence_JointDistanceDistributionTest"><span><code>JointDistanceDistributionTest</code></span></a></li><li><a class="tocitem" href="#examples_surrogatetest"><span><code>SurrogateAssociationTest</code></span></a></li><li><a class="tocitem" href="#example_LocalPermutationTest"><span><code>LocalPermutationTest</code></span></a></li><li><a class="tocitem" href="#example_SECMITEST"><span><code>SECMITest</code></span></a></li><li><a class="tocitem" href="#example_SECMITEST_JointProbabilities_CodifyVariables_ValueBinning"><span><code>JointProbabilities</code> estimation on numeric data</span></a></li><li><a class="tocitem" href="#example_SECMITEST_JointProbabilities_CodifyVariables_UniqueElements"><span><code>JointProbabilities</code> estimation on categorical data</span></a></li></ul></li><li><a class="tocitem" href="../examples_infer_graphs/">Causal graph inference</a></li></ul></li><li><a class="tocitem" href="../../references/">References</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Independence testing</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Independence testing</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/JuliaDynamics/Associations.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/JuliaDynamics/Associations.jl/blob/main/docs/src/examples/examples_independence.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="examples_independence"><a class="docs-heading-anchor" href="#examples_independence">Examples of independence testing</a><a id="examples_independence-1"></a><a class="docs-heading-anchor-permalink" href="#examples_independence" title="Permalink"></a></h1><h2 id="example_CorrTest"><a class="docs-heading-anchor" href="#example_CorrTest"><a href="../../independence/#Associations.CorrTest"><code>CorrTest</code></a></a><a id="example_CorrTest-1"></a><a class="docs-heading-anchor-permalink" href="#example_CorrTest" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Associations
 using Random; rng = Xoshiro(1234)
 
 # Some normally distributed data
@@ -49,8 +49,8 @@ p-value (two-sided):      0.0
 H₀: &quot;The first two variables are independent (given the 3rd variable, if relevant)&quot;
 H₁: &quot;The first two variables are dependent (given the 3rd variable, if relevant)&quot;
 ----------------------------------------------------------------------------------
-ρ, (partial) correlation: -0.016016159237136465
-p-value (two-sided):      0.6132044078198666
+ρ, (partial) correlation: -0.0160161592371357
+p-value (two-sided):      0.6132044078198817
   α = 0.05:  ✖ Independence cannot be rejected
   α = 0.01:  ✖ Independence cannot be rejected
   α = 0.001: ✖ Independence cannot be rejected</code></pre><p>As expected, the correlation between <code>X</code> and <code>Z</code> significantly vanishes when conditioning on <code>Y</code>, because <code>Y</code> is solely responsible for the observed correlation between <code>X</code> and <code>Y</code>.</p><h2 id="examples_independence_JointDistanceDistributionTest"><a class="docs-heading-anchor" href="#examples_independence_JointDistanceDistributionTest"><a href="../../independence/#Associations.JointDistanceDistributionTest"><code>JointDistanceDistributionTest</code></a></a><a id="examples_independence_JointDistanceDistributionTest-1"></a><a class="docs-heading-anchor-permalink" href="#examples_independence_JointDistanceDistributionTest" title="Permalink"></a></h2><h3 id="Bidirectionally-coupled-logistic-maps"><a class="docs-heading-anchor" href="#Bidirectionally-coupled-logistic-maps">Bidirectionally coupled logistic maps</a><a id="Bidirectionally-coupled-logistic-maps-1"></a><a class="docs-heading-anchor-permalink" href="#Bidirectionally-coupled-logistic-maps" title="Permalink"></a></h3><p>Let&#39;s use the built-in <code>logistic2_bidir</code> discrete dynamical system to create a pair of bidirectionally coupled time series and use the <a href="../../independence/#Associations.JointDistanceDistributionTest"><code>JointDistanceDistributionTest</code></a> to see if we can confirm from observed time series that these variables are bidirectionally coupled. We&#39;ll use a significance level of <code>1 - α = 0.99</code>, i.e. <code>α = 0.01</code>.</p><pre><code class="language-julia hljs">using Associations
@@ -89,8 +89,8 @@ H₀: μ(Δ) = 0 (the input variables are independent)
 H₁: μ(Δ) &gt; 0 (there is directional dependence between the input variables)
 ----------------------------------------------------------------------------------
 Hypothetical μ(Δ): 0.0
-Observed μ(Δ):     0.46690822412888233
-p-value:           1.6394354467874628e-5
+Observed μ(Δ):     0.4778040872024111
+p-value:           8.541628179425942e-6
   α = 0.05:  ✓ Evidence favors dependence
   α = 0.01:  ✓ Evidence favors dependence
   α = 0.001: ✓ Evidence favors dependence</code></pre><pre><code class="language-julia hljs">independence(test, y, x)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">`JointDistanceDistributionTest` independence test
@@ -99,8 +99,8 @@ H₀: μ(Δ) = 0 (the input variables are independent)
 H₁: μ(Δ) &gt; 0 (there is directional dependence between the input variables)
 ----------------------------------------------------------------------------------
 Hypothetical μ(Δ): 0.0
-Observed μ(Δ):     0.4677464368811604
-p-value:           1.5648831903414262e-5
+Observed μ(Δ):     0.4787749977495036
+p-value:           5.381469934562233e-6
   α = 0.05:  ✓ Evidence favors dependence
   α = 0.01:  ✓ Evidence favors dependence
   α = 0.001: ✓ Evidence favors dependence</code></pre><p>As expected, the null hypothesis is rejected in both directions at the pre-determined  significance level, and hence we detect directional coupling in both directions.</p><h3 id="Non-coupled-logistic-maps"><a class="docs-heading-anchor" href="#Non-coupled-logistic-maps">Non-coupled logistic maps</a><a id="Non-coupled-logistic-maps-1"></a><a class="docs-heading-anchor-permalink" href="#Non-coupled-logistic-maps" title="Permalink"></a></h3><p>What happens in the example above if there is no coupling?</p><pre><code class="language-julia hljs">sys = system(Logistic2Bidir(c_xy = 0.00, c_yx = 0.0))
@@ -117,12 +117,12 @@ independence(test, x, y)</code></pre><pre class="documenter-example-output"><cod
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: -0.014587972312520625
+Estimated: 0.0012042389874721282
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.03679379149305069
-    (99%):   0.03439404418594171
-    (95%):   0.023728500598790912
-p-value:   0.8421052631578947
+    (99.9%): 0.05543204130057715
+    (99%):   0.05162444950604773
+    (95%):   0.03470181930813902
+p-value:   0.3684210526315789
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -132,11 +132,11 @@ independence(test, y, z)</code></pre><pre class="documenter-example-output"><cod
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.33775101889069925
+Estimated: 0.3436087823831564
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.04726419772445118
-    (99%):   0.042653356089059305
-    (95%):   0.02216072659842912
+    (99.9%): 0.03845684659242386
+    (99%):   0.036859904959252086
+    (95%):   0.029762386589599687
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -154,26 +154,26 @@ independence(test, x, y)</code></pre><pre class="documenter-example-output"><cod
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.06997506997506997
+Estimated: -0.03212703212703213
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.031621831621831645
-    (99%):   0.03026103026103026
-    (95%):   0.024213024213024226
-p-value:   0.0
-α = 0.05:  ✓ Evidence favors dependence
-α = 0.01:  ✓ Evidence favors dependence
-α = 0.001: ✓ Evidence favors dependence
+    (99.9%): 0.04972916572916572
+    (99%):   0.04868620868620869
+    (95%):   0.044050844050844036
+p-value:   0.8421052631578947
+α = 0.05:  ✖ Independence cannot be rejected
+α = 0.01:  ✖ Independence cannot be rejected
+α = 0.001: ✖ Independence cannot be rejected
 </code></pre><p>As expected, the test indicates that we can&#39;t reject independence. What happens if we introduce a third variable that depends on <code>y</code>?</p><pre><code class="language-julia hljs">z = rand(rng, 1.0:20.0, n) .* y
 independence(test, y, z)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">`SurrogateAssociationTest` independence test
 ---------------------------------------------------------------------
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.564975564975565
+Estimated: 0.5872655872655873
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.03878402678402681
-    (99%):   0.037190917190917196
-    (95%):   0.030110430110430124
+    (99.9%): 0.057955965955965943
+    (99%):   0.05513813513813515
+    (95%):   0.042614442614442576
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -188,9 +188,9 @@ Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
 Estimated: 0.268282519619418
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.09993416209458997
-    (99%):   0.09615389957635948
-    (95%):   0.07935273282866868
+    (99.9%): 0.1302512674491284
+    (99%):   0.1293062018195708
+    (95%):   0.1251059101326481
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -202,10 +202,10 @@ Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
 Estimated: 0.16285853184248905
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.22565622612681444
-    (99%):   0.22079588860337523
-    (95%):   0.1991943884992014
-p-value:   0.15789473684210525
+    (99.9%): 0.2964361413987081
+    (99%):   0.27604972567539415
+    (95%):   0.18544343357177553
+p-value:   0.10526315789473684
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -216,9 +216,9 @@ Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated: 0.08940774487471526
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.2496346047261553
-    (99%):   0.23625636116289617
-    (95%):   0.17679750088174548
+    (99.9%): 0.2382975315503648
+    (99%):   0.23211646561567195
+    (95%):   0.20464506146148131
 p-value:   0.2631578947368421
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
@@ -231,11 +231,11 @@ independence(SurrogateAssociationTest(DistanceCorrelation()), x, y)</code></pre>
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.40061143288450446
+Estimated: 0.43378062811311835
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.0845212108566091
-    (99%):   0.08355435319170164
-    (95%):   0.07319366384442208
+    (99.9%): 0.08565465420985434
+    (99%):   0.08279672067212014
+    (95%):   0.07656830148792337
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -249,30 +249,30 @@ independence(SurrogateAssociationTest(PartialCorrelation()), x, z, y)</code></pr
 H₀: &quot;The first two variables are independent, given the 3rd variable&quot;
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
-Estimated: -0.014985223653076807
+Estimated: 0.0020759149785854556
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.09760368267628536
-    (99%):   0.06315532703423893
-    (95%):   0.04310655316312651
-p-value:   0.71
+    (99.9%): 0.06984775320933702
+    (99%):   0.06345078627071432
+    (95%):   0.051485103859880206
+p-value:   0.51
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
 </code></pre><h3 id="example_SurrogateAssociationTest_SMeasure"><a class="docs-heading-anchor" href="#example_SurrogateAssociationTest_SMeasure"><a href="../../associations/#Associations.SMeasure"><code>SMeasure</code></a></a><a id="example_SurrogateAssociationTest_SMeasure-1"></a><a class="docs-heading-anchor-permalink" href="#example_SurrogateAssociationTest_SMeasure" title="Permalink"></a></h3><pre><code class="language-julia hljs">using Associations
 x, y = randn(1000), randn(1000)
 measure = SMeasure(dx = 4, dy = 3)
-s = association(measure,     x, y)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">0.04733534450124968</code></pre><p>The <code>s</code> statistic is larger when there is stronger coupling and smaller when there is weaker coupling. To check whether <code>s</code> is significant (i.e. large enough to claim directional dependence), we can use a <a href="../../independence/#Associations.SurrogateAssociationTest"><code>SurrogateAssociationTest</code></a>.</p><pre><code class="language-julia hljs">test = SurrogateAssociationTest(measure)
+s = association(measure,     x, y)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">0.04508570450704963</code></pre><p>The <code>s</code> statistic is larger when there is stronger coupling and smaller when there is weaker coupling. To check whether <code>s</code> is significant (i.e. large enough to claim directional dependence), we can use a <a href="../../independence/#Associations.SurrogateAssociationTest"><code>SurrogateAssociationTest</code></a>.</p><pre><code class="language-julia hljs">test = SurrogateAssociationTest(measure)
 independence(test, x, y)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">`SurrogateAssociationTest` independence test
 ---------------------------------------------------------------------
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.04733534450124968
+Estimated: 0.04508570450704963
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.04893034281243811
-    (99%):   0.04832639526957414
-    (95%):   0.04761510195222217
-p-value:   0.13
+    (99.9%): 0.04890895872794228
+    (99%):   0.04859386470990484
+    (95%):   0.04812632940259292
+p-value:   0.68
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -282,11 +282,11 @@ independence(test, x, z)</code></pre><pre class="documenter-example-output"><cod
 H₀: &quot;The variables are independent&quot;
 Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
-Estimated: 0.2811653509289638
+Estimated: 0.28119139551176414
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.04945334322747582
-    (99%):   0.04927128194526883
-    (95%):   0.04834904268328981
+    (99.9%): 0.049624159463877986
+    (99%):   0.049382852321270314
+    (95%):   0.04917265594450853
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -306,10 +306,10 @@ Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
 Estimated: 0.0020932827876065166
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.006039205067830917
-    (99%):   0.004868756979522913
-    (95%):   0.004262509857100356
-p-value:   0.22
+    (99.9%): 0.006699188419905369
+    (99%):   0.006352982734570648
+    (95%):   0.0038617273944231423
+p-value:   0.25
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -345,9 +345,9 @@ Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
 Estimated: 0.8812908992306926
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.009101808986484309
-    (99%):   0.0056198236968683524
-    (95%):   0.00424517561448266
+    (99.9%): 0.008806954710768393
+    (99%):   0.007464225609468525
+    (95%):   0.004582506260771217
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -361,10 +361,10 @@ Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated: 0.0
 Ensemble quantiles (100 permutations):
-    (99.9%): 4.45212856185498e-16
-    (99%):   4.446420055825182e-16
-    (95%):   4.204337114931888e-16
-p-value:   1.0
+    (99.9%): 4.524224878749837e-16
+    (99%):   4.215965553140738e-16
+    (95%):   4.1199268265563656e-16
+p-value:   0.97
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -400,7 +400,7 @@ Hₐ: &quot;The variables are dependent&quot;
 ---------------------------------------------------------------------
 Estimated: 0.8598941266033399
 Ensemble quantiles (100 permutations):
-    (99.9%): 0.7440399457983421
+    (99.9%): 0.744039945798342
     (99%):   0.7438934940356006
     (95%):   0.7417528709637129
 p-value:   0.0
@@ -454,9 +454,9 @@ Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated: -0.38677941849665654
 Ensemble quantiles (19 permutations):
-    (99.9%): -0.6908848349909389
-    (99%):   -0.6931676923916148
-    (95%):   -0.703313725283508
+    (99.9%): -0.7755835142565873
+    (99%):   -0.7764023516020885
+    (95%):   -0.7800416286932048
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -468,10 +468,10 @@ Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated: -0.871101967192972
 Ensemble quantiles (19 permutations):
-    (99.9%): -0.7306363912800982
-    (99%):   -0.7473290956215313
-    (95%):   -0.821518892694566
-p-value:   0.2631578947368421
+    (99.9%): -0.7083065658629878
+    (99%):   -0.7258626486108993
+    (95%):   -0.803889683046062
+p-value:   0.3157894736842105
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -487,11 +487,11 @@ independence(test, x, z, y)</code></pre><pre class="documenter-example-output"><
 H₀: &quot;The first two variables are independent, given the 3rd variable&quot;
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
-Estimated: -0.11712466386265195
+Estimated: -0.10908925818132913
 Ensemble quantiles (19 permutations):
-    (99.9%): -0.12440603431928321
-    (99%):   -0.12464946178586925
-    (95%):   -0.1257313616373628
+    (99.9%): -0.11869229480377526
+    (99%):   -0.11885011131096808
+    (95%):   -0.11955151800960286
 p-value:   0.0
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
@@ -501,12 +501,12 @@ p-value:   0.0
 H₀: &quot;The first two variables are independent, given the 3rd variable&quot;
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
-Estimated: -0.1239476318564357
+Estimated: -0.12498872227139347
 Ensemble quantiles (19 permutations):
-    (99.9%): -0.12076773318905876
-    (99%):   -0.12133055386580213
-    (95%):   -0.12383197909577259
-p-value:   0.05263157894736842
+    (99.9%): -0.10660153790304047
+    (99%):   -0.10772720604952121
+    (95%):   -0.11273017558943565
+p-value:   0.5263157894736842
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -545,10 +545,10 @@ Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated: -0.10557508789552988
 Ensemble quantiles (19 permutations):
-    (99.9%): 0.09235464028321426
-    (99%):   0.09191681774495072
-    (95%):   0.0899709397971128
-p-value:   0.631578947368421
+    (99.9%): 0.08919030969030962
+    (99%):   0.07519636613386615
+    (95%):   0.013001061438561255
+p-value:   0.6842105263157895
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -568,10 +568,10 @@ H₀: &quot;The first two variables are independent, given the 3rd variable&quot
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated parameters:
-μ̂ = 0.26486875258249026, σ̂ = 0.010410448359781315
-D𝒩 = 0.46871700216277123, D𝒳² = 0.6562750640814052
+μ̂ = 0.2775061082933507, σ̂ = 0.011305055513555984
+D𝒩 = 0.47026648951886063, D𝒳² = 0.6292620727950498
 
-p-value:   3.8305913996339314e-11
+p-value:   5.458975904648611e-7
 α = 0.05:  ✓ Evidence favors dependence
 α = 0.01:  ✓ Evidence favors dependence
 α = 0.001: ✓ Evidence favors dependence
@@ -581,10 +581,10 @@ H₀: &quot;The first two variables are independent, given the 3rd variable&quot
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated parameters:
-μ̂ = 0.2483178736801175, σ̂ = 0.008075955895542507
-D𝒩 = 0.47209433848645005, D𝒳² = 0.6704726865316235
+μ̂ = 0.27110834120206484, σ̂ = 0.011498430950116907
+D𝒩 = 0.45099262987214817, D𝒳² = 0.6377711254055651
 
-p-value:   0.9929591805811485
+p-value:   0.9998949071237362
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
@@ -604,11 +604,11 @@ H₀: &quot;The first two variables are independent, given the 3rd variable&quot
 Hₐ: &quot;The first two variables are dependent, given the 3rd variable&quot;
 ---------------------------------------------------------------------
 Estimated parameters:
-μ̂ = 0.019101286549913235, σ̂ = 0.0006249282731832053
-D𝒩 = 0.7368421052630415, D𝒳² = 0.7736363961451118
+μ̂ = 0.04921505139150939, σ̂ = 0.004432258867584687
+D𝒩 = 0.6783933266489832, D𝒳² = 0.6748386152608441
 
 p-value:   1.0
 α = 0.05:  ✖ Independence cannot be rejected
 α = 0.01:  ✖ Independence cannot be rejected
 α = 0.001: ✖ Independence cannot be rejected
-</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../examples_associations/">« Associations</a><a class="docs-footer-nextpage" href="../examples_infer_graphs/">Causal graph inference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.17.0 on <span class="colophon-date" title="Saturday 25 July 2026 19:48">Saturday 25 July 2026</span>. Using Julia version 1.12.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../examples_associations/">« Associations</a><a class="docs-footer-nextpage" href="../examples_infer_graphs/">Causal graph inference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 11:37">Thursday 10 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
