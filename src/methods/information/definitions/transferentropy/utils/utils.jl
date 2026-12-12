@@ -118,7 +118,7 @@ Returns a tuple of the embedded `points`, `vars` (a [`TEVars`](@ref) instance th
 variables of the embedding belong to which marginals of the reconstruction; indices are: source = 1,
 target = 2, cond = 3), and a tuple `τs`, which stores the lags for each variable of the reconstruction.
 """
-function te_embed(p::EmbeddingTE, source::VectorOr1DDataset{T}, target::VectorOr1DDataset{T}) where T
+function te_embed(p::EmbeddingTE, source::VectorOr1DDataset{T1}, target::VectorOr1DDataset{T2}) where {T1, T2}
 
     #if (p.τS isa Int && p.τS > 0) || (length(p.τS) > 1 && any(p.τS[p.τS .> 0]))
     #    @warn("Backwards lag τS should be negative. You might be getting nonsensical results!")
@@ -155,7 +155,7 @@ function te_embed(p::EmbeddingTE, source::VectorOr1DDataset{T}, target::VectorOr
     return pts, vars, τs, js
 end
 
-function te_embed(p::EmbeddingTE, source::VectorOr1DDataset{T}, target::VectorOr1DDataset{T}, cond::VectorOr1DDataset{T}) where T
+function te_embed(p::EmbeddingTE, source::VectorOr1DDataset{T1}, target::VectorOr1DDataset{T2}, cond::VectorOr1DDataset{T3}) where {T1, T2, T3}
 
     #if (p.τS isa Int && p.τS > 0) || (length(p.τS) > 1 && any(p.τS[p.τS .> 0]))
     #    @warn("Backwards lag τS should be negative. You might be getting nonsensical results!")

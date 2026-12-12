@@ -20,6 +20,17 @@ emb = EmbeddingTE(OptimiseTraditional(), x, y, z)
 pts, vars, τs, js = Associations.te_embed(emb, x, y)
 @test occursin("Tf = ", repr(vars))
 
+# te_embed should accept time series with different element types (#347)
+xs32 = rand(rng, Float32, 100)
+ys64 = rand(rng, Float64, 100)
+zs32 = rand(rng, Float32, 100)
+pts_mixed, _, _, _ = Associations.te_embed(emb, xs32, ys64)
+pts_promoted, _, _, _ = Associations.te_embed(emb, Float64.(xs32), ys64)
+@test pts_mixed == pts_promoted
+pts_mixed_c, _, _, _ = Associations.te_embed(emb, xs32, ys64, zs32)
+pts_promoted_c, _, _, _ = Associations.te_embed(emb, Float64.(xs32), ys64, Float64.(zs32))
+@test pts_mixed_c == pts_promoted_c
+
 # TEVars
 vars1 = Associations.TEVars([1], [2], [3])
 vars2 = Associations.TEVars([1], [2], [3], Int[])
