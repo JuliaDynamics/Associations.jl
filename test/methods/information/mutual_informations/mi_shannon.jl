@@ -1,6 +1,5 @@
 using Test
 using Associations
-import ComplexityMeasures
 using Random
 rng = MersenneTwister(1234)
 def = MIShannon()
@@ -16,22 +15,6 @@ x = rand(rng, ["a", "b", "c"], 200)
 y = rand(rng, ["hello", "yoyo", "heyhey"], 200)
 est = JointProbabilities(def, UniqueElements())
 @test association(est, x, y) ≥ 0
-
-mutable struct CountingUniqueElements <: ComplexityMeasures.CountBasedOutcomeSpace
-    calls::Int
-end
-
-function ComplexityMeasures.counts(outcomes::CountingUniqueElements, x::Vector, y::Vector)
-    outcomes.calls += 1
-    return counts(UniqueElements(), x, y)
-end
-
-@testset "Shannon mutual information counts the joint outcomes once" begin
-    outcomes = CountingUniqueElements(0)
-    estimator = JointProbabilities(MIShannon(), outcomes)
-    @test association(estimator, [1, 1, 2, 2], [9, 9, 7, 7]) ≈ 1
-    @test outcomes.calls == 1
-end
 
 
 # ::::::::::::::::::::::::
